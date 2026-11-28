@@ -137,6 +137,7 @@
     let result;
     try {
       const session = await requestJson('/api/auth/session');
+      if (!session.authenticated) throw new Error('Authentication required');
       activeUsername = session.username;
       if (owner && owner !== session.username) {
         Object.keys(localRecords).forEach((key) => delete localRecords[key]);
@@ -165,6 +166,7 @@
       }
       if (error.message.includes('Authentication required')) {
         window.location.replace('/html/index.html');
+        throw error;
       }
       showStorageError(`MySQL storage is not ready. Configure the database and restart the app: ${error.message}`);
       throw error;

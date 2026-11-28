@@ -49,9 +49,13 @@ window.addEventListener('DOMContentLoaded', function () {
   }
 
   fetch('/api/auth/session', { credentials: 'same-origin' })
-    .then((response) => {
-      if (response.ok) window.location.replace(getPostLoginPath());
-      else if (response.status !== 401) showMessage('Could not verify your login. Please restart the app and try again.');
+    .then(async (response) => {
+      if (!response.ok) {
+        showMessage('Could not verify your login. Please restart the app and try again.');
+        return;
+      }
+      const session = await response.json();
+      if (session.authenticated) window.location.replace(getPostLoginPath());
     })
     .catch((error) => {
       console.error('Could not connect to the login service.', error);

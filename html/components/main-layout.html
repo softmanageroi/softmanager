@@ -1,0 +1,70 @@
+<!-- MainLayout Component Template -->
+<!-- This file contains the HTML structure for the MainLayout component -->
+<!-- The actual rendering is done by the MainLayout JavaScript class -->
+
+<div class="main-layout" data-component="main-layout">
+  <!-- Sidebar Container -->
+  <aside id="sidebar-container" class="sidebar-container"></aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content-wrapper">
+    <!-- Top Header -->
+    <header class="main-header" role="banner">
+      <div class="header-left">
+        <button class="header-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div id="breadcrumb-container" class="breadcrumb-container"></div>
+      </div>
+
+      <div class="header-center">
+        <h1 class="page-title">BusinessOS</h1>
+        <p class="page-description" hidden></p>
+      </div>
+
+      <div class="header-right">
+        <div id="org-selector-container" class="org-selector-container"></div>
+        <div class="header-actions">
+          <!-- Page actions injected by JS -->
+          <div id="notification-center-container" class="notification-center-container"></div>
+          <div id="user-profile-menu-container" class="user-profile-menu-container"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="main-content" role="main" id="main-content">
+      <div class="content-container">
+        <div class="page-actions" hidden>
+          <!-- Page action buttons injected by JS -->
+        </div>
+        <div class="page-content" id="page-content">
+          <!-- Page content injected by router/pages -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" role="contentinfo">
+      <div class="footer-left">
+        <span class="copyright">© 2024 BusinessOS. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#/privacy" class="footer-link">Privacy Policy</a>
+        <a href="#/terms" class="footer-link">Terms of Service</a>
+        <a href="#/contact" class="footer-link">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div class="mobile-sidebar-overlay" hidden></div>
+</div>
+
+<!-- Global Toast Container -->
+<div class="layout-toast-container" aria-live="polite" aria-label="Notifications"></div>

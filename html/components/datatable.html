@@ -1,0 +1,112 @@
+<!-- DataTable Component Template -->
+<!-- This file contains the HTML structure for the DataTable component -->
+<!-- The actual rendering is done by the DataTable JavaScript class -->
+
+<div class="datatable" data-component="datatable">
+  <div class="datatable-toolbar">
+    <div class="datatable-toolbar-left">
+      <div class="datatable-search">
+        <svg class="datatable-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="datatable-search-input" placeholder="Search..." aria-label="Search table">
+      </div>
+      <button class="btn btn-outline btn-sm datatable-filter-toggle" type="button" aria-expanded="false" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filters
+      </button>
+    </div>
+    <div class="datatable-toolbar-right">
+      <button class="btn btn-outline btn-sm datatable-columns-toggle" type="button" aria-expanded="false" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Columns
+      </button>
+      <div class="datatable-page-size">
+        <label for="page-size-select" class="sr-only">Rows per page</label>
+        <select id="page-size-select" class="datatable-page-size-select">
+          <option value="10">10</option>
+          <option value="25" selected>25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div class="datatable-bulk-actions" hidden>
+        <span class="selection-count">0 selected</span>
+        <div class="dropdown">
+          <button class="btn btn-primary btn-sm dropdown-toggle" type="button">Bulk Actions</button>
+          <div class="dropdown-menu" role="menu">
+            <!-- Bulk actions injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="datatable-wrapper">
+    <table class="datatable-table" role="grid">
+      <thead class="datatable-head">
+        <tr role="row">
+          <!-- Headers injected by JS -->
+        </tr>
+        <tr class="datatable-filter-row" role="row" hidden>
+          <!-- Filter inputs injected by JS -->
+        </tr>
+      </thead>
+      <tbody class="datatable-body" role="rowgroup">
+        <!-- Rows injected by JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="datatable-pagination" role="navigation" aria-label="Pagination" hidden>
+    <div class="pagination-info">Showing 1 to 25 of 0 records</div>
+    <div class="pagination-controls">
+      <button class="btn btn-outline btn-sm pagination-btn" data-page="first" disabled aria-label="First page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="11 17 6 12 11 7"></polyline>
+          <polyline points="18 17 13 12 18 7"></polyline>
+        </svg>
+      </button>
+      <button class="btn btn-outline btn-sm pagination-btn" data-page="prev" disabled aria-label="Previous page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="pagination-pages" role="group" aria-label="Page numbers">
+        <!-- Page numbers injected by JS -->
+      </div>
+      <button class="btn btn-outline btn-sm pagination-btn" data-page="next" disabled aria-label="Next page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <button class="btn btn-outline btn-sm pagination-btn" data-page="last" disabled aria-label="Last page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="13 17 18 12 13 7"></polyline>
+          <polyline points="6 17 11 12 6 7"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="datatable-selection-bar" hidden>
+    <span class="selection-info">0 records selected</span>
+    <div class="selection-actions">
+      <!-- Bulk action buttons injected by JS -->
+      <button class="btn btn-text btn-sm selection-clear" type="button">Clear selection</button>
+    </div>
+  </div>
+</div>
+
+<!-- Column Dropdown (created dynamically) -->
+<div class="datatable-columns-dropdown dropdown-menu" hidden role="menu">
+  <!-- Column checkboxes injected by JS -->
+</div>

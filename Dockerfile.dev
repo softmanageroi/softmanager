@@ -1,0 +1,30 @@
+# BusinessOS - Development Dockerfile with hot reload
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dumb-init and nodemon for development
+RUN apk add --no-cache dumb-init
+
+# Create non-root user
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S businessos -u 1001 -G nodejs
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev)
+RUN npm ci
+
+# Switch to non-root user
+USER businessos
+
+# Expose port
+EXPOSE 3000
+
+# Use dumb-init to handle signals properly
+ENTRYPOINT ["dumb-init", "--"]
+
+# Start with nodemon for hot reload
+CMD ["npx", "nodemon", "--watch", "server.js", "--watch", "server/", "--watch", "database.js", "--watch", "js/", "--ext", "js,json", "--ignore", "node_modules/", "--ignore", "migrations/", "server.js"]

@@ -1,0 +1,68 @@
+<!-- Org Selector Component Template -->
+<!-- This file contains the HTML structure for the Org Selector component -->
+<!-- The actual rendering is done by the OrgSelector JavaScript class -->
+
+<div class="org-selector" data-component="org-selector">
+  <button class="org-selector-trigger" type="button" aria-expanded="false" aria-haspopup="listbox" aria-label="Select organization">
+    <div class="org-avatar-sm">
+      <!-- Logo or placeholder injected by JS -->
+    </div>
+    <div class="org-info">
+      <span class="org-name">Select Organization</span>
+      <span class="org-branch" hidden>Select Branch</span>
+    </div>
+    <svg class="org-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+
+  <div class="org-selector-dropdown" hidden role="listbox" aria-label="Organizations">
+    <div class="org-selector-tabs" role="tablist">
+      <button class="org-selector-tab active" role="tab" data-tab="organizations" aria-selected="true">Organizations</button>
+      <button class="org-selector-tab" role="tab" data-tab="branches" aria-selected="false">Branches</button>
+      <button class="org-selector-tab" role="tab" data-tab="warehouses" aria-selected="false">Warehouses</button>
+    </div>
+
+    <div class="org-selector-content">
+      <!-- Organizations Tab -->
+      <div class="org-selector-panel" role="tabpanel" data-panel="organizations" aria-labelledby="organizations-tab">
+        <div class="org-selector-section">
+          <div class="org-selector-section-label">Your Organizations</div>
+          <div class="org-list" id="org-list">
+            <!-- Organizations injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Branches Tab -->
+      <div class="org-selector-panel" role="tabpanel" data-panel="branches" aria-labelledby="branches-tab" hidden>
+        <div class="org-selector-section">
+          <div class="org-selector-section-label">Branches</div>
+          <div class="branch-list" id="branch-list">
+            <!-- Branches injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Warehouses Tab -->
+      <div class="org-selector-panel" role="tabpanel" data-panel="warehouses" aria-labelledby="warehouses-tab" hidden>
+        <div class="org-selector-section">
+          <div class="org-selector-section-label">Warehouses</div>
+          <div class="warehouse-list" id="warehouse-list">
+            <!-- Warehouses injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-selector-footer">
+      <button class="org-selector-add-btn" type="button" data-action="add-organization">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Organization</span>
+      </button>
+    </div>
+  </div>
+</div>

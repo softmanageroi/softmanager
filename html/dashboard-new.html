@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Dashboard | BusinessOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <style>
+        /* Dashboard-specific styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .kpi-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            transition: var(--transition-base);
+        }
+        
+        .kpi-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-border-hover);
+        }
+        
+        .kpi-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: var(--space-3);
+        }
+        
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xl);
+        }
+        
+        .kpi-icon.blue { background: var(--color-primary-light); color: var(--color-primary); }
+        .kpi-icon.sky { background: var(--color-sky-light); color: var(--color-sky); }
+        .kpi-icon.violet { background: var(--color-violet-light); color: var(--color-violet); }
+        .kpi-icon.orange { background: var(--color-orange-light); color: var(--color-orange); }
+        .kpi-icon.amber { background: var(--color-amber-light); color: var(--color-amber); }
+        .kpi-icon.green { background: var(--color-green-light); color: var(--color-green); }
+        .kpi-icon.red { background: var(--color-red-light); color: var(--color-red); }
+        
+        .kpi-trend {
+            font-size: var(--text-xs);
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-medium);
+        }
+        
+        .kpi-trend.positive { background: var(--color-green-light); color: var(--color-green); }
+        .kpi-trend.negative { background: var(--color-red-light); color: var(--color-red); }
+        .kpi-trend.neutral { background: var(--color-gray-100); color: var(--color-gray-600); }
+        
+        .kpi-label {
+            font-size: var(--text-sm);
+            color: var(--color-gray-500);
+            font-weight: var(--font-medium);
+            margin-bottom: var(--space-1);
+        }
+        
+        .kpi-value {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+            color: var(--color-gray-900);
+            line-height: 1.2;
+        }
+        
+        .kpi-subtitle {
+            font-size: var(--text-xs);
+            color: var(--color-gray-400);
+            margin-top: var(--space-1);
+        }
+        
+        .panel-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: var(--space-4) var(--space-5);
+            border-bottom: 1px solid var(--color-border);
+            background: var(--color-gray-50);
+        }
+        
+        .panel-title-group h2 {
+            font-size: var(--text-lg);
+            font-weight: var(--font-semibold);
+            color: var(--color-gray-900);
+            margin: 0 0 var(--space-1);
+        }
+        
+        .panel-title-group p {
+            font-size: var(--text-sm);
+            color: var(--color-gray-500);
+            margin: 0;
+        }
+        
+        .panel-link {
+            font-size: var(--text-sm);
+            color: var(--color-primary);
+            font-weight: var(--font-medium);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        
+        .panel-link:hover { text-decoration: underline; }
+        
+        .panel-body { padding: var(--space-4); }
+        
+        .process-flow {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            overflow-x: auto;
+            padding: var(--space-2) var(--space-1);
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .process-step {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            text-decoration: none;
+            color: inherit;
+            min-width: 100px;
+            padding: var(--space-3);
+            border-radius: var(--radius-md);
+            background: var(--color-gray-50);
+            border: 1px solid var(--color-border);
+            transition: var(--transition-base);
+        }
+        
+        .process-step:hover {
+            background: var(--color-surface);
+            box-shadow: var(--shadow-sm);
+            text-decoration: none;
+        }
+        
+        .process-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+        }
+        
+        .process-step.blue .process-icon { background: var(--color-primary-light); color: var(--color-primary); }
+        .process-step.sky .process-icon { background: var(--color-sky-light); color: var(--color-sky); }
+        .process-step.violet .process-icon { background: var(--color-violet-light); color: var(--color-violet); }
+        .process-step.orange .process-icon { background: var(--color-orange-light); color: var(--color-orange); }
+        .process-step.green .process-icon { background: var(--color-green-light); color: var(--color-green); }
+        .process-step.amber .process-icon { background: var(--color-amber-light); color: var(--color-amber); }
+        
+        .process-number {
+            font-size: var(--text-xs);
+            font-weight: var(--font-bold);
+            color: var(--color-gray-500);
+        }
+        
+        .process-step strong {
+            font-size: var(--text-sm);
+            font-weight: var(--font-semibold);
+            color: var(--color-gray-900);
+            text-align: center;
+        }
+        
+        .process-step small {
+            font-size: var(--text-xs);
+            color: var(--color-gray-400);
+            text-align: center;
+        }
+        
+        .process-arrow {
+            color: var(--color-gray-300);
+            font-size: var(--text-lg);
+            flex-shrink: 0;
+        }
+        
+        .chart-placeholder {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-gray-50);
+            border-radius: var(--radius-md);
+            color: var(--color-gray-400);
+        }
+        
+        .warehouse-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-3);
+        }
+        
+        .warehouse-card {
+            padding: var(--space-4);
+            background: var(--color-gray-50);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: var(--transition-base);
+        }
+        
+        .warehouse-card:hover {
+            border-color: var(--color-border-hover);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .warehouse-name {
+            font-weight: var(--font-semibold);
+            color: var(--color-gray-900);
+            margin-bottom: var(--space-2);
+        }
+        
+        .warehouse-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--text-sm);
+            color: var(--color-gray-600);
+        }
+        
+        .warehouse-stat strong { color: var(--color-gray-900); }
+        
+        .category-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-4);
+            margin-top: var(--space-4);
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-sm);
+        }
+        
+        .category-color {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .movement-chart {
+            height: 200px;
+            display: flex;
+            align-items: end;
+            gap: var(--space-2);
+            padding: var(--space-2) 0;
+        }
+        
+        .movement-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        
+        .movement-bars {
+            display: flex;
+            gap: var(--space-1);
+            width: 100%;
+        }
+        
+        .movement-bar-item {
+            flex: 1;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            min-height: 8px;
+            transition: var(--transition-base);
+        }
+        
+        .movement-bar-item.inward { background: var(--color-green); }
+        .movement-bar-item.outward { background: var(--color-red); }
+        
+        .movement-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: var(--text-xs);
+            color: var(--color-gray-500);
+        }
+        
+        .movement-legend {
+            display: flex;
+            gap: var(--space-4);
+            font-size: var(--text-xs);
+        }
+        
+        .movement-legend span {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+        
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+        }
+        
+        .legend-dot.inward { background: var(--color-green); }
+        .legend-dot.outward { background: var(--color-red); }
+        
+        .data-table-container {
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--text-sm);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: var(--space-3) var(--space-4);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .data-table th {
+            background: var(--color-gray-50);
+            font-weight: var(--font-semibold);
+            color: var(--color-gray-700);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            color: var(--color-gray-900);
+        }
+        
+        .data-table tbody tr:hover td {
+            background: var(--color-gray-50);
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-1) var(--space-2);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: var(--font-medium);
+        }
+        
+        .status-badge.pending { background: var(--color-amber-light); color: var(--color-amber); }
+        .status-badge.approved { background: var(--color-green-light); color: var(--color-green); }
+        .status-badge.rejected { background: var(--color-red-light); color: var(--color-red); }
+        .status-badge.draft { background: var(--color-gray-100); color: var(--color-gray-600); }
+        .status-badge.completed { background: var(--color-blue-light); color: var(--color-blue); }
+        .status-badge.in-progress { background: var(--color-violet-light); color: var(--color-violet); }
+        
+        .amount { font-family: var(--font-mono); font-weight: var(--font-medium); }
+        .amount.positive { color: var(--color-green); }
+        .amount.negative { color: var(--color-red); }
+        
+        .empty-state {
+            text-align: center;
+            padding: var(--space-8);
+            color: var(--color-gray-400);
+        }
+        
+        .empty-state i { font-size: var(--text-4xl); margin-bottom: var(--space-3); opacity: 0.5; }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .process-flow { padding: var(--space-2) 0; }
+            .panel-header { flex-direction: column; gap: var(--space-3); }
+        }
+    </style>
+</head>
+<body>
+    <!-- MainLayout will be initialized here -->
+    <div id="app" data-component="MainLayout" 
+         data-page-title="Dashboard" 
+         data-page-subtitle="A clear view of your purchase and warehouse operations"
+         data-breadcrumb='[{"label":"Home","href":"dashboard-new.html"},{"label":"Dashboard"}]'>
+    </div>
+
+    <script type="module">
+        import { MainLayout, Sidebar, Breadcrumb, OrgSelector, NotificationCenter, UserProfileMenu, DataTable } from '../js/components/index.js';
+        
+        // Initialize the main layout
+        const appContainer = document.getElementById('app');
+        const mainLayout = new MainLayout({
+            container: appContainer,
+            pageTitle: 'Dashboard',
+            pageSubtitle: 'A clear view of your purchase and warehouse operations',
+            breadcrumb: [
+                { label: 'Home', href: 'dashboard-new.html' },
+                { label: 'Dashboard' }
+            ],
+            sidebar: {
+                modules: [
+                    { id: 'dashboard', label: 'Dashboard', icon: 'fa-house', href: 'dashboard-new.html', badge: null },
+                    { type: 'divider', label: 'Procurement' },
+                    { id: 'purchase-indent', label: 'Purchase Indent', icon: 'fa-file-circle-plus', href: 'purchase-indent.html' },
+                    { id: 'rfq', label: 'RFQ', icon: 'fa-file-signature', href: 'request-for-quotation.html' },
+                    { id: 'quotations', label: 'Vendor Quotations', icon: 'fa-file-circle-check', href: 'quotation-receive.html' },
+                    { id: 'purchase-orders', label: 'Purchase Orders', icon: 'fa-cart-shopping', href: 'purchase-order-creation.html?view=all' },
+                    { id: 'purchase-approvals', label: 'Purchase Approvals', icon: 'fa-circle-check', href: 'purchase-approvals.html' },
+                    { type: 'divider', label: 'Inventory' },
+                    { id: 'stock-management', label: 'Stock Management', icon: 'fa-cubes', href: 'stock-management.html' },
+                    { id: 'warehouse', label: 'Warehouse Management', icon: 'fa-warehouse', href: 'warehouse-management.html' },
+                    { id: 'grn', label: 'GRN', icon: 'fa-boxes-packing', href: 'grn.html' },
+                    { id: 'mrn', label: 'MRN', icon: 'fa-shield-halved', href: 'mrn.html' },
+                    { id: 'material-issue', label: 'Material Issue', icon: 'fa-arrow-right-from-bracket', href: 'material-issue.html' },
+                    { id: 'stock-transfer', label: 'Stock Transfer', icon: 'fa-right-left', href: 'stock-transfer.html' },
+                    { id: 'stock-ledger', label: 'Stock Ledger', icon: 'fa-chart-column', href: 'stock-ledger.html' },
+                    { type: 'divider', label: 'Finance' },
+                    { id: 'purchase-billing', label: 'Purchase Billing', icon: 'fa-file-invoice', href: 'purchase-billing.html' },
+                    { id: 'sales-billing', label: 'Sales Billing', icon: 'fa-file-invoice-dollar', href: 'sales-billing.html' },
+                    { id: 'expenses', label: 'Expenses', icon: 'fa-receipt', href: 'expenses.html' },
+                    { id: 'payments', label: 'Payments', icon: 'fa-money-bill-transfer', href: 'payments.html' },
+                    { id: 'receivables', label: 'Receivables', icon: 'fa-hand-holding-dollar', href: 'receivables.html' },
+                    { id: 'payables', label: 'Payables', icon: 'fa-hand-holding-dollar', href: 'payables.html' },
+                    { id: 'vendor-ledger', label: 'Vendor Ledger', icon: 'fa-book', href: 'vendor-ledger.html' },
+                    { type: 'divider', label: 'Sales' },
+                    { id: 'customers', label: 'Customer Management', icon: 'fa-users', href: 'customers.html' },
+                    { id: 'sales-orders', label: 'Sales Orders', icon: 'fa-cart-shopping', href: 'sales-orders.html' },
+                    { id: 'crm', label: 'CRM', icon: 'fa-handshake', href: 'crm.html' },
+                    { type: 'divider', label: 'Manufacturing' },
+                    { id: 'bom', label: 'BOM', icon: 'fa-layer-group', href: 'bom.html' },
+                    { id: 'production', label: 'Production', icon: 'fa-industry', href: 'production.html' },
+                    { id: 'quality', label: 'Quality Control', icon: 'fa-clipboard-check', href: 'quality-control.html' },
+                    { id: 'job-work', label: 'Job Work', icon: 'fa-tools', href: 'job-work.html' },
+                    { type: 'divider', label: 'Operations' },
+                    { id: 'projects', label: 'Projects', icon: 'fa-project-diagram', href: 'projects.html' },
+                    { id: 'service', label: 'Service Management', icon: 'fa-wrench', href: 'service-management.html' },
+                    { id: 'amc', label: 'AMC', icon: 'fa-calendar-check', href: 'amc.html' },
+                    { type: 'divider', label: 'Administration' },
+                    { id: 'employees', label: 'Employee Directory', icon: 'fa-user-tie', href: 'employees.html' },
+                    { id: 'monitoring', label: 'Live Monitoring', icon: 'fa-satellite', href: 'monitoring.html' },
+                    { id: 'users', label: 'User Management', icon: 'fa-users-cog', href: 'users.html' },
+                    { id: 'roles', label: 'Roles & Permissions', icon: 'fa-shield-alt', href: 'roles.html' },
+                    { id: 'audit', label: 'Audit Logs', icon: 'fa-history', href: 'audit-logs.html' },
+                    { id: 'branches', label: 'Branch Management', icon: 'fa-building', href: 'branches.html' },
+                    { type: 'divider', label: 'Communication' },
+                    { id: 'whatsapp', label: 'WhatsApp Integration', icon: 'fa-whatsapp', href: 'whatsapp.html' },
+                    { id: 'notifications', label: 'Notifications', icon: 'fa-bell', href: 'notifications.html' },
+                    { type: 'divider', label: 'Intelligence' },
+                    { id: 'ai-assistant', label: 'AI Assistant', icon: 'fa-robot', href: 'ai-assistant.html' },
+                    { id: 'reports', label: 'Reports', icon: 'fa-chart-bar', href: 'reports.html' },
+                    { id: 'analytics', label: 'Business Analytics', icon: 'fa-chart-line', href: 'analytics.html' },
+                    { type: 'divider', label: 'Vendor Portal' },
+                    { id: 'vendor-dashboard', label: 'Vendor Dashboard', icon: 'fa-store', href: 'vendor-dashboard.html' },
+                    { id: 'vendor-pos', label: 'Purchase Orders', icon: 'fa-file-contract', href: 'vendor-pos.html' },
+                    { id: 'vendor-sales', label: 'Sales Records', icon: 'fa-chart-bar', href: 'vendor-sales.html' },
+                    { id: 'vendor-invoices', label: 'Invoices', icon: 'fa-file-invoice', href: 'vendor-invoices.html' },
+                    { id: 'vendor-payments', label: 'Payment Status', icon: 'fa-credit-card', href: 'vendor-payments.html' },
+                    { id: 'vendor-ledger', label: 'Vendor Ledger', icon: 'fa-book', href: 'vendor-ledger.html' },
+                    { id: 'vendor-employees', label: 'Employee Management', icon: 'fa-user-tie', href: 'vendor-employees.html' },
+                    { id: 'vendor-excel', label: 'Excel Import/Export', icon: 'fa-file-excel', href: 'vendor-excel.html' },
+                ],
+                collapsed: false,
+                searchable: true
+            },
+            user: {
+                name: 'Rajesh Kumar',
+                email: 'rajesh.kumar@company.com',
+                avatar: null,
+                role: 'Company Admin',
+                org: 'Acme Manufacturing Pvt Ltd',
+                branch: 'Mumbai Head Office',
+                warehouse: 'Main Warehouse'
+            },
+            orgOptions: {
+                organizations: [
+                    { id: '1', name: 'Acme Manufacturing Pvt Ltd', code: 'ACME' },
+                    { id: '2', name: 'Acme Steel Division', code: 'ACME-STL' }
+                ],
+                branches: [
+                    { id: '1', name: 'Mumbai Head Office', code: 'MUM-HO', organizationId: '1' },
+                    { id: '2', name: 'Pune Branch', code: 'PUN-BR', organizationId: '1' },
+                    { id: '3', name: 'Delhi Branch', code: 'DEL-BR', organizationId: '1' }
+                ],
+                warehouses: [
+                    { id: '1', name: 'Main Warehouse', code: 'WH-MAIN', branchId: '1' },
+                    { id: '2', name: 'Raw Material Store', code: 'WH-RAW', branchId: '1' },
+                    { id: '3', name: 'Finished Goods', code: 'WH-FG', branchId: '1' }
+                ]
+            }
+        });
+        
+        // Make mainLayout globally accessible for demo
+        window.mainLayout = mainLayout;
+        
+        // Load dashboard data after layout is ready
+        setTimeout(() => {
+            loadDashboardData();
+        }, 100);
+        
+        async function loadDashboardData() {
+            try {
+                // Simulate API calls - replace with actual API endpoints
+                const [kpis, processFlow, warehouses, categories, movements, recentDocs, lowStock, recentReceipts, recentIssues] = await Promise.all([
+                    fetchKPIs(),
+                    fetchProcessFlow(),
+                    fetchWarehouses(),
+                    fetchCategories(),
+                    fetchMovements(),
+                    fetchRecentDocuments(),
+                    fetchLowStock(),
+                    fetchRecentReceipts(),
+                    fetchRecentIssues()
+                ]);
+                
+                renderKPIs(kpis);
+                renderProcessFlow(processFlow);
+                renderWarehouses(warehouses);
+                renderCategories(categories);
+                renderMovements(movements);
+                renderRecentDocuments(recentDocs);
+                renderLowStock(lowStock);
+                renderRecentReceipts(recentReceipts);
+                renderRecentIssues(recentIssues);
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+                mainLayout.showToast('Failed to load dashboard data', 'error');
+            }
+        }
+        
+        // Mock API functions - replace with actual API calls
+        async function fetchKPIs() {
+            // Simulate API delay
+            await new Promise(r => setTimeout(r, 300));
+            return [
+                { label: 'Purchase Indents', value: '24', subtitle: '5 pending', trend: '+12%', trendType: 'positive', icon: 'fa-file-circle-plus', color: 'blue', href: 'purchase-indent.html' },
+                { label: 'RFQs Sent', value: '18', subtitle: '3 pending', trend: '+8%', trendType: 'positive', icon: 'fa-file-signature', color: 'sky', href: 'request-for-quotation.html' },
+                { label: 'Quotations', value: '42', subtitle: 'Received', trend: '+15%', trendType: 'positive', icon: 'fa-file-circle-check', color: 'violet', href: 'quotation-receive.html' },
+                { label: 'Purchase Orders', value: '36', subtitle: '₹ 2.4 Cr total', trend: '+5%', trendType: 'positive', icon: 'fa-cart-shopping', color: 'orange', href: 'purchase-order-creation.html?view=all' },
+                { label: 'Pending Authorization', value: '7', subtitle: 'Purchase orders', trend: '-2', trendType: 'negative', icon: 'fa-shield-halved', color: 'amber', href: 'material-receipt-note.html?view=pending' },
+                { label: 'Material Receipts', value: '156', subtitle: '1,234 units', trend: '+23%', trendType: 'positive', icon: 'fa-boxes-packing', color: 'green', href: 'material-receipt-note.html' },
+                { label: 'Material Issues', value: '89', subtitle: 'Authorized', trend: '+7%', trendType: 'positive', icon: 'fa-arrow-right-from-bracket', color: 'red', href: 'material-issue-list.html' }
+            ];
+        }
+        
+        async function fetchProcessFlow() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { step: '01', label: 'Purchase Indent', count: '24 records', color: 'blue', icon: 'fa-file-circle-plus', href: 'purchase-indent.html' },
+                { step: '02', label: 'RFQ', count: '18 records', color: 'sky', icon: 'fa-file-signature', href: 'request-for-quotation.html' },
+                { step: '03', label: 'Quotation', count: '42 received', color: 'violet', icon: 'fa-file-circle-check', href: 'quotation-receive.html' },
+                { step: '04', label: 'Purchase Order', count: '36 orders', color: 'orange', icon: 'fa-cart-shopping', href: 'purchase-order-creation.html?view=all' },
+                { step: '05', label: 'Authorization', count: '7 pending', color: 'green', icon: 'fa-shield-halved', href: 'material-receipt-note.html?view=pending' },
+                { step: '06', label: 'Receipt', count: '156 receipts', color: 'amber', icon: 'fa-boxes-packing', href: 'material-receipt-note.html' }
+            ];
+        }
+        
+        async function fetchWarehouses() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { name: 'Main Warehouse', receipts: 89, issues: 45, stockValue: '₹ 1.2 Cr' },
+                { name: 'Raw Material Store', receipts: 42, issues: 28, stockValue: '₹ 85 L' },
+                { name: 'Finished Goods', receipts: 25, issues: 16, stockValue: '₹ 2.1 Cr' }
+            ];
+        }
+        
+        async function fetchCategories() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { name: 'Raw Materials', count: 1240, color: '#3b82f6', percentage: 35 },
+                { name: 'Components', count: 890, color: '#8b5cf6', percentage: 25 },
+                { name: 'Finished Goods', count: 560, color: '#10b981', percentage: 16 },
+                { name: 'Consumables', count: 420, color: '#f59e0b', percentage: 12 },
+                { name: 'Packaging', count: 280, color: '#ef4444', percentage: 8 },
+                { name: 'Others', count: 150, color: '#6b7280', percentage: 4 }
+            ];
+        }
+        
+        async function fetchMovements() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { day: 'Mon', inward: 45, outward: 28 },
+                { day: 'Tue', inward: 52, outward: 35 },
+                { day: 'Wed', inward: 38, outward: 42 },
+                { day: 'Thu', inward: 61, outward: 31 },
+                { day: 'Fri', inward: 55, outward: 39 },
+                { day: 'Sat', inward: 28, outward: 15 },
+                { day: 'Sun', inward: 12, outward: 8 }
+            ];
+        }
+        
+        async function fetchRecentDocuments() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { docNo: 'PI-2024-00124', type: 'Purchase Indent', party: 'Production Dept', date: '2024-11-28', amount: '—', status: 'Pending' },
+                { docNo: 'RFQ-2024-00089', type: 'RFQ', party: 'Steel Suppliers Ltd', date: '2024-11-27', amount: '—', status: 'Sent' },
+                { docNo: 'PO-2024-00456', type: 'Purchase Order', party: 'Metro Steel Co', date: '2024-11-27', amount: '₹ 45.2 L', status: 'Approved' },
+                { docNo: 'MRN-2024-00789', type: 'Material Receipt', party: 'Metro Steel Co', date: '2024-11-26', amount: '2,450 kg', status: 'Completed' },
+                { docNo: 'MI-2024-00234', type: 'Material Issue', party: 'Production Line A', date: '2024-11-26', amount: '1,200 kg', status: 'Authorized' },
+                { docNo: 'PO-2024-00455', type: 'Purchase Order', party: 'Prime Alloys', date: '2024-11-25', amount: '₹ 28.5 L', status: 'Pending' },
+                { docNo: 'GRN-2024-00112', type: 'GRN', party: 'Prime Alloys', date: '2024-11-25', amount: '1,800 kg', status: 'Quality Check' }
+            ];
+        }
+        
+        async function fetchLowStock() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { itemCode: 'RM-STL-001', itemName: 'Stainless Steel 304 Sheet', current: 45, reorder: 100 },
+                { itemCode: 'RM-ALU-003', itemName: 'Aluminium 6061 Rod', current: 12, reorder: 50 },
+                { itemCode: 'CMP-BRG-007', itemName: 'Ball Bearing 6205', current: 8, reorder: 25 },
+                { itemCode: 'CON-WLD-002', itemName: 'Welding Electrode E6013', current: 150, reorder: 500 },
+                { itemCode: 'PKG-BOX-001', itemName: 'Corrugated Box 18x12x10', current: 200, reorder: 1000 }
+            ];
+        }
+        
+        async function fetchRecentReceipts() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { mrnNo: 'MRN-2024-00789', supplier: 'Metro Steel Co', poNo: 'PO-2024-00456', date: '2024-11-26', qty: '2,450 kg' },
+                { mrnNo: 'MRN-2024-00788', supplier: 'Prime Alloys', poNo: 'PO-2024-00455', date: '2024-11-25', qty: '1,800 kg' },
+                { mrnNo: 'MRN-2024-00787', supplier: 'Steel Suppliers Ltd', poNo: 'PO-2024-00454', date: '2024-11-24', qty: '3,200 kg' },
+                { mrnNo: 'MRN-2024-00786', supplier: 'Metro Steel Co', poNo: 'PO-2024-00453', date: '2024-11-23', qty: '1,500 kg' },
+                { mrnNo: 'MRN-2024-00785', supplier: 'Prime Alloys', poNo: 'PO-2024-00452', date: '2024-11-22', qty: '2,100 kg' }
+            ];
+        }
+        
+        async function fetchRecentIssues() {
+            await new Promise(r => setTimeout(r, 200));
+            return [
+                { voucherNo: 'MI-2024-00234', department: 'Production Line A', date: '2024-11-26', qty: '1,200 kg', status: 'Authorized' },
+                { voucherNo: 'MI-2024-00233', department: 'Fabrication Shop', date: '2024-11-25', qty: '850 kg', status: 'Authorized' },
+                { voucherNo: 'MI-2024-00232', department: 'Production Line B', date: '2024-11-24', qty: '2,100 kg', status: 'Authorized' },
+                { voucherNo: 'MI-2024-00231', department: 'Maintenance', date: '2024-11-23', qty: '350 kg', status: 'Pending' },
+                { voucherNo: 'MI-2024-00230', department: 'Quality Control', date: '2024-11-22', qty: '150 kg', status: 'Authorized' }
+            ];
+        }
+        
+        // Render functions
+        function renderKPIs(kpis) {
+            const container = document.getElementById('kpiGrid');
+            if (!container) return;
+            
+            container.innerHTML = kpis.map(kpi => `
+                <a class="kpi-card" href="${kpi.href}">
+                    <div class="kpi-header">
+                        <div class="kpi-icon ${kpi.color}"><i class="fa-solid ${kpi.icon}" aria-hidden="true"></i></div>
+                        <span class="kpi-trend ${kpi.trendType}">${kpi.trend}</span>
+                    </div>
+                    <div class="kpi-label">${kpi.label}</div>
+                    <div class="kpi-value">${kpi.value}</div>
+                    <div class="kpi-subtitle">${kpi.subtitle}</div>
+                </a>
+            `).join('');
+        }
+        
+        function renderProcessFlow(steps) {
+            const container = document.getElementById('processFlow');
+            if (!container) return;
+            
+            container.innerHTML = steps.map((step, index) => `
+                ${index > 0 ? '<i class="process-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>' : ''}
+                <a class="process-step ${step.color}" href="${step.href}">
+                    <div class="process-icon"><i class="fa-solid ${step.icon}" aria-hidden="true"></i></div>
+                    <span class="process-number">${step.step}</span>
+                    <strong>${step.label}</strong>
+                    <small>${step.count}</small>
+                </a>
+            `).join('');
+        }
+        
+        function renderWarehouses(warehouses) {
+            const container = document.getElementById('warehouseList');
+            if (!container) return;
+            
+            container.innerHTML = warehouses.map(w => `
+                <div class="warehouse-card">
+                    <div class="warehouse-name">${w.name}</div>
+                    <div class="warehouse-stats">
+                        <span><strong>${w.receipts}</strong> Receipts</span>
+                        <span><strong>${w.issues}</strong> Issues</span>
+                        <span><strong>${w.stockValue}</strong> Value</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderCategories(categories) {
+            const donut = document.getElementById('categoryDonut');
+            const legend = document.getElementById('categoryLegend');
+            if (!donut || !legend) return;
+            
+            const total = categories.reduce((sum, c) => sum + c.count, 0);
+            donut.innerHTML = `<span><strong>${total.toLocaleString()}</strong><small>units</small></span>`;
+            
+            legend.innerHTML = categories.map(c => `
+                <div class="category-item">
+                    <span class="category-color" style="background: ${c.color}"></span>
+                    <span>${c.name}</span>
+                    <strong>${c.count.toLocaleString()}</strong>
+                    <span style="color: var(--color-gray-400);">(${c.percentage}%)</span>
+                </div>
+            `).join('');
+        }
+        
+        function renderMovements(movements) {
+            const chart = document.getElementById('movementChart');
+            if (!chart) return;
+            
+            const maxVal = Math.max(...movements.flatMap(m => [m.inward, m.outward]));
+            
+            chart.innerHTML = `
+                <div class="movement-bars" style="height: 160px; display: flex; align-items: end; gap: 12px; flex: 1;">
+                    ${movements.map(m => `
+                        <div class="movement-bar" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                            <div style="width: 100%; display: flex; gap: 4px; align-items: end; height: 140px;">
+                                <div class="movement-bar-item inward" style="height: ${(m.inward / maxVal) * 140}px;"></div>
+                                <div class="movement-bar-item outward" style="height: ${(m.outward / maxVal) * 140}px;"></div>
+                            </div>
+                            <span style="font-size: 10px; color: var(--color-gray-500);">${m.day}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="movement-legend">
+                    <span><i class="legend-dot inward"></i>Inward</span>
+                    <span><i class="legend-dot outward"></i>Outward</span>
+                </div>
+            `;
+        }
+        
+        function renderRecentDocuments(docs) {
+            const tbody = document.getElementById('recentDocumentsBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = docs.map(doc => `
+                <tr>
+                    <td><a href="#" style="color: var(--color-primary); font-weight: 500;">${doc.docNo}</a></td>
+                    <td>${doc.type}</td>
+                    <td>${doc.party}</td>
+                    <td>${formatDate(doc.date)}</td>
+                    <td class="amount">${doc.amount}</td>
+                    <td><span class="status-badge ${doc.status.toLowerCase()}">${doc.status}</span></td>
+                    <td><i class="fa-solid fa-chevron-right" style="color: var(--color-gray-300);"></i></td>
+                </tr>
+            `).join('');
+        }
+        
+        function renderLowStock(items) {
+            const tbody = document.getElementById('lowStockBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = items.map(item => `
+                <tr>
+                    <td><code>${item.itemCode}</code></td>
+                    <td>${item.itemName}</td>
+                    <td><span class="amount negative">${item.current}</span></td>
+                    <td>${item.reorder}</td>
+                </tr>
+            `).join('');
+        }
+        
+        function renderRecentReceipts(receipts) {
+            const tbody = document.getElementById('recentReceiptsBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = receipts.map(r => `
+                <tr>
+                    <td><a href="#" style="color: var(--color-primary); font-weight: 500;">${r.mrnNo}</a></td>
+                    <td>${r.supplier}</td>
+                    <td>${r.poNo}</td>
+                    <td>${formatDate(r.date)}</td>
+                    <td>${r.qty}</td>
+                </tr>
+            `).join('');
+        }
+        
+        function renderRecentIssues(issues) {
+            const tbody = document.getElementById('recentIssuesBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = issues.map(i => `
+                <tr>
+                    <td><a href="#" style="color: var(--color-primary); font-weight: 500;">${i.voucherNo}</a></td>
+                    <td>${i.department}</td>
+                    <td>${formatDate(i.date)}</td>
+                    <td>${i.qty}</td>
+                    <td><span class="status-badge ${i.status.toLowerCase().replace(' ', '-')}">${i.status}</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+    </script>
+</body>
+</html>

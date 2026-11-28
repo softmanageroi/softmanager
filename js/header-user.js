@@ -59,12 +59,15 @@ document.addEventListener('DOMContentLoaded', function () {
   topUserLabel.textContent = 'Checking session…';
   fetch('/api/auth/session', { credentials: 'same-origin' })
     .then(async (response) => {
-      if (response.status === 401) {
+      if (!response.ok) {
+        throw new Error(`Session check failed (${response.status}).`);
+      }
+      const session = await response.json();
+      if (!session.authenticated) {
         window.location.replace('/html/index.html');
         return null;
       }
-      if (!response.ok) throw new Error(`Session check failed (${response.status}).`);
-      return response.json();
+      return session;
     })
     .then((session) => {
       if (!session) return;

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusinessOS - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Demo-specific styles */
+    .demo-data-table {
+      margin-top: var(--space-6);
+    }
+    
+    .demo-section {
+      margin-bottom: var(--space-8);
+    }
+    
+    .demo-section h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-semibold);
+      margin-bottom: var(--space-4);
+      color: var(--color-gray-900);
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    
+    .demo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .demo-card h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: var(--space-2);
+    }
+    
+    .demo-card p {
+      font-size: var(--text-sm);
+      color: var(--color-gray-600);
+      margin-bottom: var(--space-4);
+    }
+    
+    .badge-demo {
+      display: inline-flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    
+    .btn-demo {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-top: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import { MainLayout, DataTable, Breadcrumb, OrgSelector, NotificationCenter, Sidebar, UserProfileMenu } from './js/components/index.js';
+    
+    // Demo user and organization data
+    const demoUser = {
+      id: 'user-1',
+      name: 'Rajesh Kumar',
+      email: 'rajesh.kumar@businessos.in',
+      role: 'Company Admin',
+      avatar_url: null,
+      status: 'online'
+    };
+    
+    const demoOrganizations = [
+      {
+        id: 'org-1',
+        name: 'Acme Manufacturing Ltd.',
+        logo_url: null,
+        branch_name: 'Mumbai Head Office',
+        branch_id: 'branch-1',
+        warehouse_id: 'wh-1',
+        warehouse_name: 'Main Warehouse'
+      },
+      {
+        id: 'org-2',
+        name: 'Acme Trading Co.',
+        logo_url: null,
+        branch_name: 'Delhi Branch',
+        branch_id: 'branch-2',
+        warehouse_id: 'wh-2',
+        warehouse_name: 'Delhi Warehouse'
+      }
+    ];
+    
+    const demoOrg = demoOrganizations[0];
+    
+    // Initialize Main Layout
+    const layout = new MainLayout({
+      container: document.getElementById('app'),
+      user: demoUser,
+      organization: demoOrg,
+      organizations: demoOrganizations,
+      currentRoute: '/dashboard',
+      currentModule: 'dashboard',
+      pageTitle: 'Dashboard',
+      pageDescription: 'Overview of your business metrics',
+      breadcrumbs: [
+        { label: 'Home', route: '/dashboard' },
+        { label: 'Dashboard', route: '/dashboard' }
+      ],
+      actions: [
+        { key: 'new-sale', label: 'New Sale', variant: 'primary', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' },
+        { key: 'new-purchase', label: 'New Purchase', variant: 'outline', icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>' }
+      ],
+      onRouteChange: (route) => console.log('Route changed:', route),
+      onOrgSwitch: (org) => console.log('Org switched:', org),
+      onLogout: () => console.log('Logout clicked'),
+      onProfileClick: () => console.log('Profile clicked'),
+      onSettingsClick: () => console.log('Settings clicked'),
+      onHelpClick: () => console.log('Help clicked'),
+      onShortcutsClick: () => console.log('Shortcuts clicked')
+    });
+    
+    // Set demo page content
+    setTimeout(() => {
+      layout.setPageContent(`
+        <div class="demo-section">
+          <h2>Welcome to BusinessOS</h2>
+          <p style="color: var(--color-gray-600); margin-bottom: var(--space-6);">
+            This is a demo of the BusinessOS ERP layout with all core components.
+            The layout includes a collapsible sidebar, breadcrumb navigation, organization selector,
+            notification center, user profile menu, and a responsive data table.
+          </p>
+        </div>
+        
+        <div class="demo-grid">
+          <div class="demo-card">
+            <h3>Key Metrics</h3>
+            <p>Quick overview of your business performance</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); margin-top: var(--space-4);">
+              <div style="padding: var(--space-4); background: var(--color-primary-light); border-radius: var(--radius-md);">
+                <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-primary);">₹12.5L</div>
+                <div style="font-size: var(--text-xs); color: var(--color-gray-500);">Total Revenue</div>
+              </div>
+              <div style="padding: var(--space-4); background: var(--color-success-light); border-radius: var(--radius-md);">
+                <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-success);">₹3.2L</div>
+                <div style="font-size: var(--text-xs); color: var(--color-gray-500);">This Month</div>
+              </div>
+              <div style="padding: var(--space-4); background: var(--color-warning-light); border-radius: var(--radius-md);">
+                <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-warning);">47</div>
+                <div style="font-size: var(--text-xs); color: var(--color-gray-500);">Pending Orders</div>
+              </div>
+              <div style="padding: var(--space-4); background: var(--color-info-light); border-radius: var(--radius-md);">
+                <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-info);">156</div>
+                <div style="font-size: var(--text-xs); color: var(--color-gray-500);">Active Customers</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="demo-card">
+            <h3>Quick Actions</h3>
+            <p>Common tasks you can perform</p>
+            <div class="btn-demo" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+              <button class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>Create Invoice</span>
+              </button>
+              <button class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>New Purchase Order</span>
+              </button>
+              <button class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Add Customer</span>
+              </button>
+              <button class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <span>Stock Transfer</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <h2>Data Table Demo</h2>
+          <p style="color: var(--color-gray-600); margin-bottom: var(--space-4);">
+            Interactive data table with sorting, pagination, filtering, and row selection.
+          </p>
+          <div id="demo-datatable" class="demo-data-table"></div>
+        </div>
+        
+        <div class="demo-section">
+          <h2>Component Showcase</h2>
+          <div class="demo-grid">
+            <div class="demo-card">
+              <h3>Badges</h3>
+              <p>Status indicators and labels</p>
+              <div class="badge-demo">
+                <span class="badge badge-success">Active</span>
+                <span class="badge badge-warning">Pending</span>
+                <span class="badge badge-danger">Rejected</span>
+                <span class="badge badge-info">In Progress</span>
+                <span class="badge badge-secondary">Draft</span>
+              </div>
+            </div>
+            
+            <div class="demo-card">
+              <h3>Buttons</h3>
+              <p>Various button styles and sizes</p>
+              <div class="btn-demo">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-outline">Outline</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-text">Text</button>
+              </div>
+              <div class="btn-demo" style="margin-top: var(--space-2);">
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary">Default</button>
+                <button class="btn btn-primary btn-lg">Large</button>
+              </div>
+            </div>
+            
+            <div class="demo-card">
+              <h3>Form Inputs</h3>
+              <p>Form controls with consistent styling</p>
+              <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <input type="text" class="datatable-filter-input" placeholder="Text input" style="max-width: 300px;">
+                <select class="datatable-filter-input" style="max-width: 300px;">
+                  <option value="">Select option</option>
+                  <option value="1">Option 1</option>
+                  <option value="2">Option 2</option>
+                </select>
+                <textarea class="datatable-filter-input" rows="3" placeholder="Textarea" style="max-width: 300px; resize: vertical;"></textarea>
+              </div>
+            </div>
+            
+            <div class="demo-card">
+              <h3>Cards & Layout</h3>
+              <p>Content containers with consistent spacing</p>
+              <div style="background: var(--color-gray-50); border-radius: var(--radius-md); padding: var(--space-4);">
+                <div style="font-weight: var(--font-medium); margin-bottom: var(--space-2);">Card Title</div>
+                <div style="font-size: var(--text-sm); color: var(--color-gray-600);">Card content goes here. This demonstrates the card layout with subtle background.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `);
+      
+      // Initialize demo DataTable
+      const demoData = [
+        { id: 1, name: 'INV-2024-001', customer: 'Reliance Industries', date: '2024-01-15', amount: 125000, status: 'paid', items: 5 },
+        { id: 2, name: 'INV-2024-002', customer: 'Tata Motors', date: '2024-01-16', amount: 89000, status: 'pending', items: 3 },
+        { id: 3, name: 'INV-2024-003', customer: 'Infosys Ltd', date: '2024-01-17', amount: 210000, status: 'paid', items: 8 },
+        { id: 4, name: 'INV-2024-004', customer: 'HDFC Bank', date: '2024-01-18', amount: 56000, status: 'overdue', items: 2 },
+        { id: 5, name: 'INV-2024-005', customer: 'Wipro Ltd', date: '2024-01-19', amount: 178000, status: 'paid', items: 6 },
+        { id: 6, name: 'INV-2024-006', customer: 'Mahindra Group', date: '2024-01-20', amount: 92000, status: 'pending', items: 4 },
+        { id: 7, name: 'INV-2024-007', customer: 'Adani Enterprises', date: '2024-01-21', amount: 340000, status: 'paid', items: 12 },
+        { id: 8, name: 'INV-2024-008', customer: 'Bajaj Finance', date: '2024-01-22', amount: 67000, status: 'cancelled', items: 1 },
+        { id: 9, name: 'INV-2024-009', customer: 'Larsen & Toubro', date: '2024-01-23', amount: 156000, status: 'pending', items: 7 },
+        { id: 10, name: 'INV-2024-010', customer: 'Sun Pharma', date: '2024-01-24', amount: 89000, status: 'paid', items: 3 },
+        { id: 11, name: 'INV-2024-011', customer: 'Maruti Suzuki', date: '2024-01-25', amount: 234000, status: 'paid', items: 9 },
+        { id: 12, name: 'INV-2024-012', customer: 'Asian Paints', date: '2024-01-26', amount: 78000, status: 'pending', items: 4 },
+        { id: 13, name: 'INV-2024-013', customer: 'Nestle India', date: '2024-01-27', amount: 112000, status: 'paid', items: 5 },
+        { id: 14, name: 'INV-2024-014', customer: 'Britannia Industries', date: '2024-01-28', amount: 65000, status: 'overdue', items: 2 },
+        { id: 15, name: 'INV-2024-015', customer: 'Dabur India', date: '2024-01-29', amount: 98000, status: 'paid', items: 4 },
+        { id: 16, name: 'INV-2024-016', customer: 'Godrej Consumer', date: '2024-01-30', amount: 145000, status: 'pending', items: 6 },
+        { id: 17, name: 'INV-2024-017', customer: 'Hindustan Unilever', date: '2024-01-31', amount: 267000, status: 'paid', items: 11 },
+        { id: 18, name: 'INV-2024-018', customer: 'ITC Ltd', date: '2024-02-01', amount: 189000, status: 'paid', items: 8 },
+        { id: 19, name: 'INV-2024-019', customer: 'Coal India', date: '2024-02-02', amount: 76000, status: 'cancelled', items: 2 },
+        { id: 20, name: 'INV-2024-020', customer: 'ONGC', date: '2024-02-03', amount: 312000, status: 'pending', items: 10 }
+      ];
+      
+      const datatable = new DataTable({
+        container: document.getElementById('demo-datatable'),
+        columns: [
+          { key: 'name', label: 'Invoice No.', sortable: true, width: '140px' },
+          { key: 'customer', label: 'Customer', sortable: true },
+          { key: 'date', label: 'Date', sortable: true, type: 'date', width: '120px' },
+          { key: 'amount', label: 'Amount', sortable: true, type: 'currency', align: 'right', width: '140px' },
+          { key: 'status', label: 'Status', sortable: true, type: 'status', width: '120px' },
+          { key: 'items', label: 'Items', sortable: true, type: 'number', align: 'center', width: '80px' }
+        ],
+        data: demoData,
+        pageSize: 10,
+        rowKey: 'id',
+        actions: [
+          { key: 'view', label: 'View', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>' },
+          { key: 'edit', label: 'Edit', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>' },
+          { key: 'download', label: 'Download', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>' }
+        ],
+        bulkActions: [
+          { key: 'bulk-download', label: 'Download Selected', variant: 'primary', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>' },
+          { key: 'bulk-delete', label: 'Delete Selected', variant: 'danger', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' }
+        ],
+        onRowClick: (row) => console.log('Row clicked:', row),
+        onActionClick: (action, row) => console.log('Action:', action, 'Row:', row),
+        onBulkAction: (action, selection) => console.log('Bulk action:', action, 'Selection:', selection),
+        onPageChange: (page, size) => console.log('Page:', page, 'Size:', size),
+        onSortChange: (column, direction) => console.log('Sort:', column, direction),
+        onFilterChange: (filters) => console.log('Filters:', filters)
+      });
+      
+      // Show some demo notifications
+      setTimeout(() => {
+        layout.showToast('Welcome to BusinessOS! This is a demo notification.', 'success');
+      }, 1000);
+      
+      setTimeout(() => {
+        layout.showToast('Your invoice INV-2024-001 has been paid.', 'info');
+      }, 3000);
+      
+      setTimeout(() => {
+        layout.showToast('Low stock alert: Item ABC-123 is below reorder level.', 'warning');
+      }, 5000);
+      
+    }, 100);
+    
+    // Keyboard shortcuts demo
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        layout.showToast('Command palette would open here (⌘K)', 'info');
+      }
+    });
+    
+    // Make layout globally accessible for debugging
+    window.layout = layout;
+  </script>
+</body>
+</html>
